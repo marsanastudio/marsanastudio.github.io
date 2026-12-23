@@ -1,5 +1,5 @@
 // Lilly's Crayon Adventures — offline support. A new game build changes CACHE, so phones pick it up.
-const CACHE = 'lilly-1.3.2-e5afe6c6';
+const CACHE = 'lilly-1.3.3-ca6514e0';
 const FILES = ["./", "index.html", "three.module.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/fredoka-latin-400-normal.woff2", "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/fredoka-latin-ext-400-normal.woff2", "fonts/fredoka-latin-ext-500-normal.woff2", "fonts/fredoka-latin-ext-600-normal.woff2", "fonts/fredoka-latin-ext-700-normal.woff2", "fonts/gaegu-latin-400-normal.woff2", "fonts/gaegu-latin-700-normal.woff2"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
